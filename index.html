@@ -438,6 +438,7 @@
   <script>
     // ==================== CONFIGURATION ====================
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xjywagqv";
+    const SYNC_API_URL = "https://script.google.com/macros/s/AKfycbwUWrj8nSAZxg423acQb21ulbqjC3M1OlhcazD1lNDaBlOkHN20Y8WEOg1XnmHILnUz/exec";
     const ADMIN_PASSWORD = "8888";
     const STORAGE_KEYS = {
       EQUIPMENT: "kenny_gear_equipment_v3",
@@ -666,28 +667,21 @@
       });
     }
 
-    // ==================== INITIALIZATION ====================
-    function initApp() {
+    // ==================== INITIALIZATION & CLOUD SYNC ====================
+    async function initApp() {
       const savedEq = localStorage.getItem(STORAGE_KEYS.EQUIPMENT);
       const savedRec = localStorage.getItem(STORAGE_KEYS.RECORDS);
 
-      if (savedEq) {
-        try {
-          equipmentList = JSON.parse(savedEq);
-        } catch (e) {
-          equipmentList = JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT));
-        }
-      } else {
+      try {
+        equipmentList = savedEq ? JSON.parse(savedEq) : JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT));
+      } catch (e) {
         equipmentList = JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT));
-        saveEquipment();
       }
 
-      if (savedRec) {
-        try {
-          borrowRecords = JSON.parse(savedRec);
-        } catch (e) {
-          borrowRecords = [];
-        }
+      try {
+        borrowRecords = savedRec ? JSON.parse(savedRec) : [];
+      } catch (e) {
+        borrowRecords = [];
       }
 
       // Secret 5-tap admin unlock on logo
@@ -714,14 +708,58 @@
 
       initDefaultDates();
       renderAll();
+
+      // 向雲端抓取最新同步資料
+      await loadFromCloud();
+    }
+
+    async function loadFromCloud() {
+      if (!SYNC_API_URL) return;
+      try {
+        const res = await fetch(SYNC_API_URL + "?t=" + Date.now());
+        const data = await res.json();
+
+        if (Array.isArray(data.equipment) && data.equipment.length > 0) {
+          equipmentList = data.equipment;
+          localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipmentList));
+        } else {
+          // 雲端第一次還是空的，自動把預設器材清單上傳初始化
+          saveEquipment();
+        }
+
+        if (Array.isArray(data.records)) {
+          borrowRecords = data.records;
+          localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(borrowRecords));
+        }
+
+        clampCartToAvailable();
+        renderAll();
+      } catch (err) {
+        console.warn("雲端同步讀取失敗，暫時使用本機資料：", err);
+      }
     }
 
     function saveEquipment() {
       localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipmentList));
+      pushToCloud("equipment", equipmentList);
     }
 
     function saveRecords() {
       localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(borrowRecords));
+      pushToCloud("records", borrowRecords);
+    }
+
+    async function pushToCloud(type, data) {
+      if (!SYNC_API_URL) return;
+      try {
+        await fetch(SYNC_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type, data })
+        });
+      } catch (err) {
+        console.error("雲端同步寫入失敗：", err);
+      }
     }
 
     // ==================== SCHEDULE & AVAILABILITY CALCULATIONS ====================
@@ -1314,7 +1352,7 @@
       if (mobileContainer) mobileContainer.innerHTML = buildCartFormHTML("mobile");
     }
 
-    // ==================== SUBMIT TO FORMSPREE & LOCAL RECORD ====================
+    // ==================== SUBMIT TO FORMSPREE & CLOUD RECORD ====================
     async function submitBorrowRequest(event, prefix) {
       event.preventDefault();
       if (cart.length === 0) {
@@ -1426,7 +1464,7 @@
       if (borrowRecords.length === 0) {
         container.innerHTML = `
           <div class="col-span-full bg-[#16161a] border border-zinc-800 rounded-3xl p-8 text-center text-sm text-zinc-400">
-            目前本機尚無借出紀錄。可點擊上方「+ 登記已借出檔期」手動登錄已確認借出的時段，或點右側「Formspree 線上回覆」查看遠端申請。
+            目前尚無借出紀錄。可點擊上方「+ 登記已借出檔期」手動登錄已確認借出的時段，或點右側「Formspree 線上回覆」查看遠端申請。
           </div>
         `;
         return;
