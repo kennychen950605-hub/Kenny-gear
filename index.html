@@ -315,7 +315,7 @@
         </div>
         <div>
           <h3 class="text-lg font-bold text-zinc-100">借用申請已送出！</h3>
-          <p class="text-xs text-emerald-400 font-medium">已即時通知管理員，請截圖保存以下借用明細</p>
+          <p class="text-xs text-emerald-400 font-medium">已寄送明細至您的信箱並通知管理員</p>
         </div>
       </div>
 
@@ -426,6 +426,10 @@
             <label class="block text-xs font-semibold text-zinc-400 mb-1">借出數量 *</label>
             <input type="number" id="ms-qty" min="1" value="1" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">借用人 Email（選填，填寫可啟用歸還前一天自動提醒）</label>
+          <input type="email" id="ms-email" placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
         </div>
       </div>
       <div class="flex gap-2.5 pt-2">
@@ -723,7 +727,6 @@
           equipmentList = data.equipment;
           localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipmentList));
         } else {
-          // 雲端第一次還是空的，自動把預設器材清單上傳初始化
           saveEquipment();
         }
 
@@ -759,6 +762,19 @@
         });
       } catch (err) {
         console.error("雲端同步寫入失敗：", err);
+      }
+    }
+
+    async function sendEmailNotification(type, record) {
+      if (!SYNC_API_URL || !record || !record.email) return;
+      try {
+        await fetch(SYNC_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type, record })
+        });
+      } catch (err) {
+        console.warn("寄送通知信失敗：", err);
       }
     }
 
@@ -1060,7 +1076,7 @@
 
     // ==================== SCHEDULE MODAL (14-DAY CALENDAR VIEW WITH DIRECT DATE PICKING) ====================
     let scheduleModalEqId = null;
-    let schedulePickStep = "start"; // "start" or "end"
+    let schedulePickStep = "start";
 
     function handleTimelineDateClick(clickedDateStr) {
       if (!scheduleModalEqId) return;
@@ -1332,6 +1348,10 @@
               <input type="text" id="${prefix}-borrower-contact" required placeholder="方便聯繫取件與歸還的資訊" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition" />
             </div>
             <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">電子信箱 (Email，寄送借用與歸還通知) *</label>
+              <input type="email" id="${prefix}-borrower-email" required placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+            <div>
               <label class="block text-xs font-semibold text-zinc-300 mb-1">拍攝用途 / 備註（選填）</label>
               <textarea id="${prefix}-borrower-note" rows="2" placeholder="例如：畢業製作拍攝、活動紀錄..." class="w-full px-3.5 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition"></textarea>
             </div>
@@ -1352,7 +1372,7 @@
       if (mobileContainer) mobileContainer.innerHTML = buildCartFormHTML("mobile");
     }
 
-    // ==================== SUBMIT TO FORMSPREE & CLOUD RECORD ====================
+    // ==================== SUBMIT TO FORMSPREE, CLOUD & EMAIL ====================
     async function submitBorrowRequest(event, prefix) {
       event.preventDefault();
       if (cart.length === 0) {
@@ -1362,13 +1382,14 @@
 
       const name = document.getElementById(`${prefix}-borrower-name`).value.trim();
       const contact = document.getElementById(`${prefix}-borrower-contact`).value.trim();
+      const email = document.getElementById(`${prefix}-borrower-email`).value.trim();
       const note = document.getElementById(`${prefix}-borrower-note`).value.trim();
       const startDate = document.getElementById(`${prefix}-start-date`).value;
       const endDate = document.getElementById(`${prefix}-end-date`).value;
       const days = calcRentalDays(startDate, endDate);
 
-      if (!name || !contact || !startDate || !endDate) {
-        alert("請完整填寫姓名、聯絡方式與借用日期！");
+      if (!name || !contact || !email || !startDate || !endDate) {
+        alert("請完整填寫姓名、聯絡方式、電子信箱與借用日期！");
         return;
       }
 
@@ -1390,6 +1411,7 @@
         _subject: `【肯尼器材借用申請】${name} (${startDate} ~ ${endDate}，共${days}天)`,
         借用人姓名: name,
         聯絡方式: contact,
+        電子信箱: email,
         借出日期: `${startDate} (${getWeekdayZh(startDate)})`,
         預計歸還日期: `${endDate} (${getWeekdayZh(endDate)})`,
         借用天數: `${days} 天`,
@@ -1415,6 +1437,7 @@
           id: "rec-" + Date.now(),
           borrowerName: name,
           contact: contact,
+          email: email,
           startDate: startDate,
           endDate: endDate,
           days: days,
@@ -1434,10 +1457,12 @@
 
         borrowRecords.unshift(newRecord);
         saveRecords();
+        sendEmailNotification("notify_borrower", newRecord);
 
         document.getElementById("receipt-content").innerHTML = `
           <div class="flex justify-between"><span class="text-zinc-400">借用人：</span><span class="font-bold text-white">${name}</span></div>
           <div class="flex justify-between"><span class="text-zinc-400">聯絡方式：</span><span class="text-zinc-200">${contact}</span></div>
+          <div class="flex justify-between"><span class="text-zinc-400">電子信箱：</span><span class="text-zinc-200">${email}</span></div>
           <div class="flex justify-between"><span class="text-zinc-400">借用時段：</span><span class="font-bold text-emerald-400">${startDate} ~ ${endDate} (共 ${days} 天)</span></div>
           <div class="border-t border-zinc-800 pt-2 mt-2">
             <div class="text-zinc-400 mb-1">借用器材與隨附配件：</div>
@@ -1496,7 +1521,7 @@
                   }
                   ${dueBadge}
                 </div>
-                <div class="text-xs text-zinc-400 mt-0.5">聯絡：${rec.contact}</div>
+                <div class="text-xs text-zinc-400 mt-0.5">聯絡：${rec.contact}${rec.email ? ` ｜ ${rec.email}` : ""}</div>
               </div>
               <div class="text-right text-xs">
                 <div class="text-zinc-200 font-bold">${rec.startDate} ~ ${rec.endDate}</div>
@@ -1534,6 +1559,7 @@
       document.getElementById("ms-end").value = rentalEndDate;
       document.getElementById("ms-name").value = "";
       document.getElementById("ms-qty").value = 1;
+      document.getElementById("ms-email").value = "";
       document.getElementById("manual-schedule-modal").classList.remove("hidden");
     }
 
@@ -1547,6 +1573,7 @@
       const endDate = document.getElementById("ms-end").value;
       const name = document.getElementById("ms-name").value.trim();
       const qty = Math.max(1, parseInt(document.getElementById("ms-qty").value, 10) || 1);
+      const email = document.getElementById("ms-email").value.trim();
 
       if (!eqId || !startDate || !endDate || !name) {
         alert("請完整填寫器材、日期與借用人！");
@@ -1564,6 +1591,7 @@
         id: "rec-" + Date.now(),
         borrowerName: name,
         contact: "管理員手動排程登記",
+        email: email,
         startDate: startDate,
         endDate: endDate,
         days: days,
@@ -1603,6 +1631,7 @@
             </label>
           `).join("")}
         </div>
+        ${rec.email ? `<p class="text-[11px] text-emerald-400">確認後將自動寄送點交歸還通知至 ${rec.email}</p>` : ""}
       `;
       document.getElementById("return-modal").classList.remove("hidden");
     }
@@ -1619,6 +1648,7 @@
         rec.status = "returned";
         rec.returnedAt = new Date().toLocaleString("zh-TW");
         saveRecords();
+        sendEmailNotification("notify_returned", rec);
       }
       closeReturnModal();
       renderAll();
