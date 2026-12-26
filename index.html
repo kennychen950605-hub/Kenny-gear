@@ -3,201 +3,369 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>肯尼器材借用區｜攝影器材線上借用系統</title>
+  <title>肯尼器材借用區｜YZ Studio</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans TC", sans-serif;
-      background-color: #0d0d0f;
-      color: #f5f5f7;
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0b0c;
+      color: #ededeb;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0d0d0f; }
-    ::-webkit-scrollbar-thumb { background: #2c2c30; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #48484f; }
+    ::-webkit-scrollbar-track { background: #0b0b0c; }
+    ::-webkit-scrollbar-thumb { background: #26262b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b3b42; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(1);
       cursor: pointer;
-      opacity: 0.8;
+      opacity: 0.6;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    /* ==================== AUTONOMOUS STUDIO CINEMA AMBIENT LAYER ==================== */
+    .studio-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* 1. Autonomous warm-tungsten & cool-silver softbox orbs drifting smoothly */
+    .studio-orb-warm {
+      position: absolute;
+      top: -18%;
+      left: -10%;
+      width: 68vw;
+      height: 62vh;
+      min-width: 520px;
+      min-height: 440px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 244, 224, 0.13) 0%, rgba(255, 244, 224, 0.045) 42%, transparent 72%);
+      filter: blur(28px);
+      animation: orbWarmDrift 16s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .studio-orb-cool {
+      position: absolute;
+      bottom: -22%;
+      right: -12%;
+      width: 64vw;
+      height: 60vh;
+      min-width: 480px;
+      min-height: 420px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(215, 228, 248, 0.105) 0%, rgba(215, 228, 248, 0.032) 45%, transparent 72%);
+      filter: blur(32px);
+      animation: orbCoolDrift 21s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    /* 2. Slow sweeping diagonal cinema light shaft */
+    .studio-shaft {
+      position: absolute;
+      inset: -35%;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(255, 250, 242, 0.028) 44%,
+        rgba(255, 252, 246, 0.07) 50%,
+        rgba(255, 250, 242, 0.025) 56%,
+        transparent 66%
+      );
+      animation: shaftSweep 14s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes orbWarmDrift {
+      0%   { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.85; }
+      50%  { transform: translate3d(24%, 14%, 0) scale(1.08); opacity: 1; }
+      100% { transform: translate3d(42%, 6%, 0) scale(0.96); opacity: 0.9; }
+    }
+
+    @keyframes orbCoolDrift {
+      0%   { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.8; }
+      50%  { transform: translate3d(-26%, -18%, 0) scale(1.1); opacity: 1; }
+      100% { transform: translate3d(-12%, -34%, 0) scale(0.95); opacity: 0.88; }
+    }
+
+    @keyframes shaftSweep {
+      0%   { transform: translate3d(-18%, -6%, 0) rotate(-2deg); opacity: 0.72; }
+      50%  { transform: translate3d(4%, 2%, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(20%, 8%, 0) rotate(2deg); opacity: 0.78; }
+    }
+
+    /* 3. Tangible 35mm analog film grain */
+    .studio-grain {
+      position: absolute;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      opacity: 0.052;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 160px 160px;
+    }
+
+    /* ==================== TACTILE FROSTED HARDWARE SURFACES ==================== */
+    .studio-panel {
+      background-color: rgba(18, 18, 21, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+    }
+
+    .studio-card {
+      background-color: rgba(18, 18, 21, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .studio-card:hover {
+      background-color: rgba(22, 22, 26, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .hero-headline {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      display: inline-block;
+      background-image: linear-gradient(
+        105deg,
+        #9a9aa3 0%,
+        #a8a8b0 34%,
+        #ffffff 47%,
+        #fff6e5 51%,
+        #ffffff 55%,
+        #a8a8b0 68%,
+        #9a9aa3 100%
+      );
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: headlineSheen 4.8s ease-in-out infinite;
+    }
+
+    @keyframes headlineSheen {
+      0%   { background-position: 100% 0; }
+      65%  { background-position: 0% 0; }
+      100% { background-position: 0% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .studio-orb-warm, .studio-orb-cool, .studio-shaft, .hero-headline {
+        animation: none;
+      }
+      .hero-headline {
+        background-position: 50% 0;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 lg:pb-12">
+<body class="relative min-h-screen flex flex-col pb-24 lg:pb-14 selection:bg-[#ededeb] selection:text-[#0b0b0c]">
 
-  <!-- Top Navigation Header (Obsidian Dark Frosted Glass) -->
-  <header class="sticky top-0 z-30 bg-[#141417]/85 backdrop-blur-xl border-b border-zinc-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <!-- Brand / Secret Admin Trigger -->
-      <div id="brand-logo" class="flex items-center gap-3 cursor-pointer select-none group">
-        <div class="w-9 h-9 rounded-2xl bg-zinc-100 text-zinc-950 flex items-center justify-center shadow-sm group-active:scale-95 transition">
-          <i data-lucide="clapperboard" class="w-4 h-4 stroke-[2.25]"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-zinc-100">肯尼器材借用區</h1>
-            <span class="hidden sm:inline-block text-xs font-medium text-zinc-500">Studio Gear</span>
-          </div>
-        </div>
+  <!-- Autonomous Studio Darkroom Background Layer -->
+  <div class="studio-bg-layer" aria-hidden="true">
+    <div class="studio-orb-warm"></div>
+    <div class="studio-orb-cool"></div>
+    <div class="studio-shaft"></div>
+    <div class="studio-grain"></div>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-[#0b0b0c]/75 backdrop-blur-xl border-b border-white/[0.07]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / 5-tap Admin Unlock -->
+      <div id="brand-logo" class="flex items-center gap-3.5 cursor-pointer select-none">
+        <img src="./logo.png" alt="YZ Studio x Kenny Gear" class="h-8 sm:h-9 w-auto object-contain shrink-0" />
+        <span class="hidden sm:block h-4 w-px bg-[#27272d]"></span>
+        <span class="hidden sm:inline text-xs font-medium text-[#8a8a93] tracking-wide">器材借用區</span>
       </div>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2">
-        <button onclick="openMobileCart()" class="lg:hidden relative flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-sm font-semibold text-zinc-100 shadow-sm transition">
-          <i data-lucide="shopping-bag" class="w-4 h-4 text-zinc-300"></i>
-          <span id="header-cart-count" class="px-1.5 py-0.2 text-xs font-bold rounded-full bg-zinc-100 text-zinc-950">0</span>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-3">
+        <a href="#date-selector-section" class="hidden md:inline-flex items-center gap-2 text-xs text-[#9a9aa2] hover:text-[#ededeb] transition">
+          <span id="header-date-pill" class="font-mono tabular-nums">--/-- – --/--</span>
+          <span class="text-[#3f3f46]">/</span>
+          <span id="header-days-pill" class="text-[#ededeb] font-medium">2 天</span>
+        </a>
+
+        <button onclick="openMobileCart()" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] text-xs font-semibold transition">
+          <span>借用單</span>
+          <span id="header-cart-count" class="font-mono tabular-nums font-bold">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Main Navigation Tabs (Admin tabs hidden until unlocked) -->
-    <div id="main-nav-tabs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pb-3">
-      <div class="inline-flex p-1 rounded-2xl bg-zinc-900 border border-zinc-800 gap-1 w-full sm:w-auto">
-        <button onclick="switchTab('catalog')" id="tab-catalog" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition bg-zinc-800 text-white shadow-sm">
-          <i data-lucide="camera" class="w-4 h-4"></i>
-          <span>器材借用</span>
+    <!-- Admin Navigation Tabs (Hidden until unlocked) -->
+    <div id="main-nav-tabs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 border-t border-[#1a1a1e]">
+      <div class="flex items-center gap-1 py-2">
+        <button onclick="switchTab('catalog')" id="tab-catalog" class="px-3.5 py-1.5 rounded-md text-xs font-semibold transition bg-[#1f1f24] text-[#f2f2f0]">
+          器材借用
         </button>
-        <button onclick="switchTab('borrowed')" id="tab-borrowed" class="hidden flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition text-zinc-400 hover:text-zinc-100">
-          <i data-lucide="users" class="w-4 h-4"></i>
+        <button onclick="switchTab('borrowed')" id="tab-borrowed" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium transition text-[#8e8e96] hover:text-[#ededeb]">
           <span>借用清單</span>
-          <span id="borrowed-badge" class="px-1.5 py-0.5 text-xs font-bold rounded-full bg-zinc-700 text-zinc-200">0</span>
+          <span id="borrowed-badge" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#232329] text-[#d4d4d8]">0</span>
         </button>
-        <button onclick="switchTab('manage')" id="tab-manage" class="hidden flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition text-zinc-400 hover:text-zinc-100">
-          <i data-lucide="settings" class="w-4 h-4"></i>
-          <span>管理</span>
+        <button onclick="switchTab('manage')" id="tab-manage" class="hidden px-3.5 py-1.5 rounded-md text-xs font-medium transition text-[#8e8e96] hover:text-[#ededeb]">
+          器材管理
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
 
     <!-- ==================== VIEW 1: EQUIPMENT CATALOG ==================== -->
-    <div id="view-catalog" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      
-      <!-- Left Column: Hero Tagline + Equipment List FIRST, Date Picker SECOND -->
+    <div id="view-catalog" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Left Column -->
       <div class="lg:col-span-8 space-y-5">
 
-        <!-- Hero Tagline Banner -->
-        <div class="px-1 pt-0.5">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">拍攝前，先選好器材。</h2>
+        <!-- Compact Heading + Inline Inventory Summary -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-white/[0.08]">
+          <h2 class="hero-headline text-[28px] sm:text-[36px] leading-[1.12]">裝備到位，開拍吧。</h2>
+          <div class="flex items-center gap-4 text-xs text-[#8a8a93] tabular-nums pb-1">
+            <span>總數 <strong id="stat-total" class="text-[#ededeb] font-mono font-semibold ml-0.5">0</strong></span>
+            <span>可借 <strong id="stat-available" class="text-[#4ade80] font-mono font-semibold ml-0.5">0</strong></span>
+            <span>已借 <strong id="stat-borrowed" class="text-[#fbbf24] font-mono font-semibold ml-0.5">0</strong></span>
+          </div>
         </div>
 
-        <!-- 1. Inventory Summary & Search Bar -->
-        <section class="bg-[#16161a] border border-zinc-800/90 rounded-3xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.35)] space-y-3.5">
-          <div class="grid grid-cols-3 gap-3">
-            <div class="bg-[#1e1e24] border border-zinc-800/80 rounded-2xl p-3.5">
-              <div class="text-xs text-zinc-400 font-medium mb-0.5">總器材件數</div>
-              <div id="stat-total" class="text-2xl font-bold tracking-tight text-zinc-100">0</div>
+        <!-- 1. Date Range Bar -->
+        <section id="date-selector-section" class="studio-panel border border-white/[0.08] rounded-lg p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-baseline gap-2.5">
+              <h3 class="text-sm font-semibold text-[#ededeb]">借用日期</h3>
+              <span id="top-duration-badge" class="text-xs font-mono text-[#9a9aa2] tabular-nums">共 2 天</span>
             </div>
-            <div class="bg-[#1e1e24] border border-zinc-800/80 rounded-2xl p-3.5">
-              <div class="text-xs text-zinc-400 font-medium mb-0.5">所選時段可借</div>
-              <div id="stat-available" class="text-2xl font-bold tracking-tight text-emerald-400">0</div>
-            </div>
-            <div class="bg-[#1e1e24] border border-zinc-800/80 rounded-2xl p-3.5">
-              <div class="text-xs text-zinc-400 font-medium mb-0.5">所選時段已借</div>
-              <div id="stat-borrowed" class="text-2xl font-bold tracking-tight text-amber-400">0</div>
+
+            <!-- Segmented Quick Presets -->
+            <div class="inline-flex rounded-md bg-[#0b0b0c] border border-[#222227] p-0.5">
+              <button type="button" onclick="setQuickDays(1)" id="preset-1" class="preset-btn px-2.5 py-1 rounded text-xs font-medium text-[#8e8e96] hover:text-[#ededeb] transition">1 天</button>
+              <button type="button" onclick="setQuickDays(2)" id="preset-2" class="preset-btn px-2.5 py-1 rounded text-xs font-semibold bg-[#242429] text-[#f2f2f0] transition">2 天</button>
+              <button type="button" onclick="setQuickDays(3)" id="preset-3" class="preset-btn px-2.5 py-1 rounded text-xs font-medium text-[#8e8e96] hover:text-[#ededeb] transition">3 天</button>
+              <button type="button" onclick="setQuickDays(7)" id="preset-7" class="preset-btn px-2.5 py-1 rounded text-xs font-medium text-[#8e8e96] hover:text-[#ededeb] transition">7 天</button>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="search-input" oninput="renderEquipmentList()" placeholder="搜尋器材名稱、分類或隨附配件 (如: FX30, Action, 動力線, 怪手)..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-[#0d0d0f] border border-[#242429] rounded-md px-3.5 py-2.5 focus-within:border-[#52525b] transition">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="text-[#8a8a93]">借出日期</span>
+                <span id="top-start-weekday" class="text-[#71717a]">週日</span>
+              </div>
+              <input type="date" id="top-start-date" onchange="syncDatesFromTop('start')" class="w-full bg-transparent text-[#f2f2f0] font-mono font-medium text-sm focus:outline-none" />
             </div>
-            <label class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#1e1e24] hover:bg-zinc-800 border border-zinc-800 cursor-pointer select-none text-sm font-medium text-zinc-200 transition">
-              <input type="checkbox" id="only-available-checkbox" onchange="renderEquipmentList()" class="w-4 h-4 rounded accent-zinc-200" />
+            <div class="bg-[#0d0d0f] border border-[#242429] rounded-md px-3.5 py-2.5 focus-within:border-[#52525b] transition">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="text-[#8a8a93]">預計歸還</span>
+                <span id="top-end-weekday" class="text-[#71717a]">週一</span>
+              </div>
+              <input type="date" id="top-end-date" onchange="syncDatesFromTop('end')" class="w-full bg-transparent text-[#f2f2f0] font-mono font-medium text-sm focus:outline-none" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Search & Category Filter -->
+        <section class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-[#686870] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="search-input" oninput="handleSearchInput()" placeholder="搜尋器材名稱、分類或配件（如 FX30、Action、怪手、動力線）" class="w-full pl-9 pr-9 py-2.5 rounded-md bg-[#121214] border border-[#222227] text-sm text-[#f2f2f0] placeholder-[#5e5e66] focus:outline-none focus:border-[#52525b] transition" />
+              <button type="button" id="search-clear-btn" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded text-[#7a7a82] hover:text-[#ededeb] flex items-center justify-center transition" aria-label="清除搜尋">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-md bg-[#121214] hover:bg-[#17171a] border border-[#222227] cursor-pointer select-none text-xs font-medium text-[#d4d4d8] transition shrink-0">
+              <input type="checkbox" id="only-available-checkbox" onchange="renderEquipmentList()" class="w-3.5 h-3.5 rounded accent-[#ededeb] cursor-pointer" />
               <span>僅顯示可借</span>
             </label>
           </div>
-        </section>
 
-        <!-- 2. Category Filter Pills -->
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <!-- Rendered by JS -->
-        </div>
-
-        <!-- 3. Equipment Grid (Placed BEFORE Date Picker) -->
-        <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Rendered by JS -->
-        </div>
-
-        <!-- 4. Prominent Date Range Selector Card (Placed AFTER Equipment Grid) -->
-        <section class="bg-[#16161a] border border-zinc-800/90 rounded-3xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-xl bg-zinc-800 text-zinc-200 flex items-center justify-center border border-zinc-700/70">
-                <i data-lucide="calendar" class="w-4 h-4"></i>
-              </div>
-              <h2 class="font-bold text-zinc-100 text-base">選擇借用日期區間</h2>
-              <span id="top-duration-badge" class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-950 text-xs font-bold">共計借用 2 天</span>
-            </div>
-            <p class="text-xs text-zinc-400 w-full">設定借出與歸還日期，上方每項器材將即時更新該時段可用檔期</p>
-          </div>
-
-          <!-- Quick Duration Presets -->
-          <div class="grid grid-cols-4 gap-2 my-3.5">
-            <button type="button" onclick="setQuickDays(1)" id="preset-1" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold border border-zinc-800 bg-[#1e1e24] text-zinc-300 hover:border-zinc-600 transition">當天歸還 (1天)</button>
-            <button type="button" onclick="setQuickDays(2)" id="preset-2" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold border border-zinc-200 bg-zinc-100 text-zinc-950 transition">借 2 天</button>
-            <button type="button" onclick="setQuickDays(3)" id="preset-3" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold border border-zinc-800 bg-[#1e1e24] text-zinc-300 hover:border-zinc-600 transition">借 3 天</button>
-            <button type="button" onclick="setQuickDays(7)" id="preset-7" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold border border-zinc-800 bg-[#1e1e24] text-zinc-300 hover:border-zinc-600 transition">借 1 週 (7天)</button>
-          </div>
-
-          <!-- Start & End Date Inputs -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-3.5 focus-within:border-zinc-400 transition">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="text-zinc-300 font-semibold">借出日期 (起租日)</span>
-                <span id="top-start-weekday" class="text-zinc-500 font-medium">週日</span>
-              </div>
-              <input type="date" id="top-start-date" onchange="syncDatesFromTop('start')" class="w-full bg-transparent text-zinc-100 font-bold text-base focus:outline-none" />
-            </div>
-            <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-3.5 focus-within:border-zinc-400 transition">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="text-emerald-400 font-semibold">預計歸還日期</span>
-                <span id="top-end-weekday" class="text-zinc-500 font-medium">週一</span>
-              </div>
-              <input type="date" id="top-end-date" onchange="syncDatesFromTop('end')" class="w-full bg-transparent text-zinc-100 font-bold text-base focus:outline-none" />
-            </div>
+          <!-- Clean Text Category Tabs -->
+          <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto sm:overflow-visible sm:flex-wrap no-scrollbar">
+            <!-- Rendered by JS -->
           </div>
         </section>
+
+        <!-- 3. Equipment Grid -->
+        <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
 
       </div>
 
-      <!-- Right Column (Desktop Sticky Request Form with Independent Scroll) -->
-      <aside class="hidden lg:block lg:col-span-4 sticky top-24">
-        <div id="desktop-cart-container" class="bg-[#16161a] border border-zinc-800/90 rounded-3xl p-5 shadow-[0_10px_30px_rgba(0,0,0,0.45)] max-h-[calc(100vh-7rem)] overflow-y-auto">
+      <!-- Right Column (Desktop Sticky Request Form) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-20">
+        <div id="desktop-cart-container" class="studio-panel border border-white/[0.08] rounded-lg p-5 max-h-[calc(100vh-6.5rem)] overflow-y-auto">
           <!-- Rendered by JS -->
         </div>
       </aside>
     </div>
 
-    <!-- ==================== VIEW 2: BORROWED RECORDS ==================== -->
+    <!-- ==================== VIEW 2: BORROWED RECORDS (ADMIN) ==================== -->
     <div id="view-borrowed" class="hidden space-y-4">
-      <div class="bg-[#16161a] border border-zinc-800/90 rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="bg-[#121214] border border-[#222227] rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-zinc-100">借用紀錄與檔期排程管理</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">在此登記的借出時段會同步反映在首頁「可用檔期」；遠端線上填單請點右側按鈕查看並可手動補登排程。</p>
+          <h2 class="text-base font-semibold text-[#f2f2f0]">借用紀錄與檔期排程</h2>
+          <p class="text-xs text-[#8a8a93] mt-0.5">在此登記的借出時段會同步反映於首頁可用檔期。</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="openManualScheduleModal()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition shadow-sm">
-            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-            <span>+ 登記已借出檔期</span>
+          <button onclick="openManualScheduleModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>登記已借出檔期</span>
           </button>
-          <a href="https://formspree.io/forms/xjywagqv/submissions" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-xs sm:text-sm transition shadow-sm">
-            <span>📬 Formspree 線上回覆</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
+          <a href="https://formspree.io/forms/xjywagqv/submissions" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#1a1a1e] hover:bg-[#222227] border border-[#2a2a30] text-[#ededeb] font-medium text-xs transition">
+            <span>Formspree 回覆</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
         </div>
       </div>
 
-      <div id="borrowed-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div id="borrowed-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         <!-- Rendered by JS -->
       </div>
     </div>
@@ -205,42 +373,37 @@
     <!-- ==================== VIEW 3: ADMIN EQUIPMENT MANAGER ==================== -->
     <div id="view-manage" class="hidden space-y-4">
       <!-- Locked State -->
-      <div id="manage-locked-panel" class="bg-[#16161a] border border-zinc-800 rounded-3xl p-8 text-center max-w-md mx-auto my-8 shadow-lg">
-        <div class="w-12 h-12 rounded-2xl bg-[#1e1e24] text-zinc-200 flex items-center justify-center mx-auto mb-3 border border-zinc-700">
-          <i data-lucide="lock" class="w-5 h-5"></i>
-        </div>
-        <h3 class="text-lg font-bold text-zinc-100 mb-1">管理員專區已鎖定</h3>
-        <p class="text-xs text-zinc-400 mb-4">請輸入管理員密碼解鎖（預設密碼：<code class="text-zinc-200 font-bold">8888</code>），即可編輯器材數量、配件或點交歸還。</p>
+      <div id="manage-locked-panel" class="bg-[#121214] border border-[#222227] rounded-lg p-7 text-center max-w-sm mx-auto my-10">
+        <h3 class="text-base font-semibold text-[#f2f2f0] mb-1">管理員專區已鎖定</h3>
+        <p class="text-xs text-[#8a8a93] mb-4">請輸入管理員密碼解鎖（預設：<code class="text-[#ededeb] font-mono">8888</code>）。</p>
         <div class="flex gap-2">
-          <input type="password" id="admin-pass-input" placeholder="輸入密碼 (8888)" class="flex-1 px-4 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400" />
-          <button onclick="unlockAdminFromPanel()" class="px-5 py-2.5 rounded-2xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm transition">解鎖</button>
+          <input type="password" id="admin-pass-input" placeholder="輸入密碼" class="flex-1 px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-sm text-[#f2f2f0] focus:outline-none focus:border-[#52525b]" />
+          <button onclick="unlockAdminFromPanel()" class="px-4 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-sm transition">解鎖</button>
         </div>
       </div>
 
       <!-- Unlocked Admin Panel -->
       <div id="manage-unlocked-panel" class="hidden space-y-4">
-        <div class="bg-[#16161a] border border-zinc-800/90 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-[#121214] border border-[#222227] rounded-lg p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-zinc-100">器材庫存與預設配件管理</h2>
-            <p class="text-xs text-zinc-400">在此管理器材項目、數量與隨附配件。</p>
+            <h2 class="text-base font-semibold text-[#f2f2f0]">器材庫存與預設配件</h2>
+            <p class="text-xs text-[#8a8a93] mt-0.5">新增、編輯或調整器材數量與隨附配件。</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="openAddEquipmentModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-xs transition shadow-sm">
-              <i data-lucide="plus" class="w-4 h-4"></i>
+            <button onclick="openAddEquipmentModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>新增器材</span>
             </button>
-            <button onclick="resetToDefaultEquipment()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1e1e24] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>還原預設清單</span>
+            <button onclick="resetToDefaultEquipment()" class="px-3.5 py-2 rounded-md bg-[#1a1a1e] hover:bg-[#222227] text-[#d4d4d8] font-medium text-xs border border-[#2a2a30] transition">
+              還原預設清單
             </button>
-            <button onclick="setAdminState(false)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 font-semibold text-xs border border-rose-500/30 transition">
-              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-              <span>鎖定管理模式</span>
+            <button onclick="setAdminState(false)" class="px-3.5 py-2 rounded-md bg-[#1a1a1e] hover:bg-[#26181a] text-[#f87171] font-medium text-xs border border-[#322024] transition">
+              鎖定管理模式
             </button>
           </div>
         </div>
 
-        <div id="manage-equipment-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div id="manage-equipment-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -248,49 +411,52 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-4 text-center text-xs text-zinc-500">
-    <div class="border-t border-zinc-800/80 pt-5">
-      © 2026 YZ Studio | 肯尼器材借用. All rights reserved.
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-12 pb-6">
+    <div class="border-t border-[#1c1c20] pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5e5e66]">
+      <span>肯尼器材借用區 · YZ Studio</span>
+      <span class="font-mono text-[11px]">© 2026 YZ Studio</span>
     </div>
   </footer>
 
-  <!-- Mobile Bottom Sticky Bar -->
-  <div id="mobile-bottom-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#141417]/90 backdrop-blur-xl border-t border-zinc-800/90 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+  <!-- ==================== MOBILE BOTTOM BAR ==================== -->
+  <div id="mobile-bottom-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#121214]/95 backdrop-blur-md border-t border-[#222227] px-4 py-3">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <div class="text-xs text-zinc-400 truncate" id="mobile-bar-dates">📅 2026/11/22 ~ 11/23 (2天)</div>
-        <div class="text-sm font-bold text-zinc-100">已選 <span id="mobile-bar-count" class="text-white underline decoration-zinc-500">0</span> 項器材</div>
+        <div class="text-[11px] font-mono text-[#8a8a93] truncate tabular-nums" id="mobile-bar-dates">--/-- – --/-- (2天)</div>
+        <div class="text-sm font-semibold text-[#f2f2f0]">
+          已選 <span id="mobile-bar-count" class="font-mono tabular-nums">0</span> 項器材
+        </div>
       </div>
-      <button onclick="openMobileCart()" class="px-5 py-2.5 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm shadow-sm transition shrink-0">
-        填寫借用單 →
+      <button onclick="openMobileCart()" class="px-4 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs transition shrink-0">
+        填寫借用單
       </button>
     </div>
   </div>
 
-  <!-- Mobile Cart Drawer Modal -->
-  <div id="mobile-cart-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-[#16161a] border border-zinc-800 w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
-        <h3 class="text-lg font-bold text-zinc-100">器材借用申請單</h3>
-        <button onclick="closeMobileCart()" class="p-1.5 rounded-full bg-[#1e1e24] text-zinc-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- ==================== MOBILE CART DRAWER ==================== -->
+  <div id="mobile-cart-modal" onclick="handleBackdropClose(event, closeMobileCart)" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#121214] border border-[#242429] w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-xl sm:rounded-lg p-5">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#202025]">
+        <h3 class="text-base font-semibold text-[#f2f2f0]">器材借用申請單</h3>
+        <button onclick="closeMobileCart()" class="p-1.5 rounded text-[#8a8a93] hover:text-[#f2f2f0] hover:bg-[#1c1c21] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div id="mobile-cart-container"></div>
     </div>
   </div>
 
-  <!-- Equipment Availability Schedule Modal (查看可用檔期與未來 14 天日曆) -->
-  <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#16161a] border border-zinc-800 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-2 border-b border-zinc-800 pb-3.5">
+  <!-- ==================== SCHEDULE MODAL (14-DAY CALENDAR) ==================== -->
+  <div id="schedule-modal" onclick="handleBackdropClose(event, closeScheduleModal)" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-[#121214] border border-[#242429] w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#202025] pb-3.5">
         <div>
-          <span id="sched-modal-cat" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1e1e24] text-zinc-300 border border-zinc-700/80">分類</span>
-          <h3 id="sched-modal-title" class="text-lg font-bold text-zinc-100 mt-1.5">器材可用檔期</h3>
+          <span id="sched-modal-cat" class="text-[11px] text-[#8a8a93]">分類</span>
+          <h3 id="sched-modal-title" class="text-base font-semibold text-[#f2f2f0] mt-0.5">器材可用檔期</h3>
         </div>
-        <button onclick="closeScheduleModal()" class="p-1.5 rounded-full bg-[#1e1e24] text-zinc-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeScheduleModal()" class="p-1.5 rounded text-[#8a8a93] hover:text-[#f2f2f0] hover:bg-[#1c1c21] transition shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
@@ -299,76 +465,74 @@
       </div>
 
       <div class="pt-1">
-        <button onclick="closeScheduleModal()" class="w-full py-2.5 rounded-2xl bg-[#1e1e24] hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 font-semibold text-sm transition">
-          關閉視窗
+        <button onclick="closeScheduleModal()" class="w-full py-2.5 rounded-md bg-[#1a1a1f] hover:bg-[#232329] border border-[#2a2a31] text-[#ededeb] font-medium text-xs transition">
+          關閉
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Receipt / Confirmation Modal -->
-  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#16161a] border border-zinc-700 w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center border border-emerald-500/30 shrink-0">
-          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+  <!-- ==================== RECEIPT MODAL ==================== -->
+  <div id="receipt-modal" onclick="handleBackdropClose(event, closeReceiptModal)" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-[#121214] border border-[#26262c] w-full max-w-md rounded-lg p-6 space-y-4">
+      <div class="border-b border-[#202025] pb-3.5">
+        <div class="flex items-center gap-2 text-[#4ade80] text-xs font-medium mb-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+          <span>申請已送出</span>
         </div>
-        <div>
-          <h3 class="text-lg font-bold text-zinc-100">借用申請已送出！</h3>
-          <p class="text-xs text-emerald-400 font-medium">已寄送明細至您的信箱並通知管理員</p>
-        </div>
+        <h3 class="text-base font-semibold text-[#f2f2f0]">借用明細已寄送至您的信箱</h3>
       </div>
 
-      <div id="receipt-content" class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-4 text-xs space-y-2 text-zinc-200">
+      <div id="receipt-content" class="bg-[#0d0d0f] border border-[#202025] rounded-md p-4 text-xs space-y-2 text-[#d4d4d8]">
         <!-- Populated dynamically -->
       </div>
 
-      <button onclick="closeReceiptModal()" class="w-full py-3 rounded-2xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm transition">
-        完成並關閉
+      <button onclick="closeReceiptModal()" class="w-full py-2.5 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-sm transition">
+        完成
       </button>
     </div>
   </div>
 
-  <!-- Return Accessory Inspection Modal -->
-  <div id="return-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#16161a] border border-zinc-800 w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-zinc-100">歸還配件點交確認</h3>
-        <button onclick="closeReturnModal()" class="p-1.5 rounded-full bg-[#1e1e24] text-zinc-400">
+  <!-- ==================== RETURN INSPECTION MODAL ==================== -->
+  <div id="return-modal" onclick="handleBackdropClose(event, closeReturnModal)" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-[#121214] border border-[#242429] w-full max-w-md rounded-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#202025] pb-3">
+        <h3 class="text-base font-semibold text-[#f2f2f0]">歸還配件點交確認</h3>
+        <button onclick="closeReturnModal()" class="p-1.5 rounded text-[#8a8a93] hover:text-[#f2f2f0]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="return-modal-body" class="space-y-3 text-sm text-zinc-200"></div>
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="closeReturnModal()" class="flex-1 py-2.5 rounded-2xl bg-[#1e1e24] text-zinc-300 font-semibold text-sm">取消</button>
-        <button onclick="confirmReturnSubmit()" class="flex-1 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm">確認點交歸還</button>
+      <div id="return-modal-body" class="space-y-3 text-sm text-[#d4d4d8]"></div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeReturnModal()" class="flex-1 py-2 rounded-md bg-[#1a1a1f] text-[#a1a1aa] font-medium text-xs border border-[#26262c]">取消</button>
+        <button onclick="confirmReturnSubmit()" class="flex-1 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs">確認點交歸還</button>
       </div>
     </div>
   </div>
 
-  <!-- Add / Edit Equipment Modal -->
-  <div id="equipment-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#16161a] border border-zinc-800 w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="eq-modal-title" class="text-lg font-bold text-zinc-100">新增器材</h3>
-        <button onclick="closeEquipmentModal()" class="p-1.5 rounded-full bg-[#1e1e24] text-zinc-400">
+  <!-- ==================== ADD / EDIT EQUIPMENT MODAL ==================== -->
+  <div id="equipment-modal" onclick="handleBackdropClose(event, closeEquipmentModal)" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-[#121214] border border-[#242429] w-full max-w-md rounded-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#202025] pb-3">
+        <h3 id="eq-modal-title" class="text-base font-semibold text-[#f2f2f0]">新增器材</h3>
+        <button onclick="closeEquipmentModal()" class="p-1.5 rounded text-[#8a8a93] hover:text-[#f2f2f0]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <input type="hidden" id="eq-edit-id" />
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-semibold text-zinc-400 mb-1">器材名稱 *</label>
-          <input type="text" id="eq-name" placeholder="例如：DJI Action 5 Pro" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+          <label class="block text-xs text-[#9a9aa2] mb-1">器材名稱 *</label>
+          <input type="text" id="eq-name" placeholder="例如：DJI Action 5 Pro" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] focus:outline-none focus:border-[#52525b]" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">分類</label>
-            <select id="eq-category" class="w-full px-3 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400">
+            <label class="block text-xs text-[#9a9aa2] mb-1">分類</label>
+            <select id="eq-category" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] focus:outline-none focus:border-[#52525b]">
               <option value="機身">機身</option>
               <option value="鏡頭">鏡頭</option>
-              <option value="閃光燈&燈光">閃光燈&燈光</option>
-              <option value="腳架&燈架">腳架&燈架</option>
+              <option value="閃光燈&燈光">閃光燈&amp;燈光</option>
+              <option value="腳架&燈架">腳架&amp;燈架</option>
               <option value="收音設備">收音設備</option>
               <option value="穩定設備">穩定設備</option>
               <option value="通訊設備">通訊設備</option>
@@ -377,64 +541,64 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">總數量 *</label>
-            <input type="number" id="eq-qty" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+            <label class="block text-xs text-[#9a9aa2] mb-1">總數量 *</label>
+            <input type="number" id="eq-qty" min="1" value="1" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] font-mono focus:outline-none focus:border-[#52525b]" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-zinc-400 mb-1">預設隨附配件（用逗號分隔）</label>
-          <input type="text" id="eq-accessories" placeholder="例如：原裝電池*1, 充電線, 充電器" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+          <label class="block text-xs text-[#9a9aa2] mb-1">預設隨附配件（用逗號分隔）</label>
+          <input type="text" id="eq-accessories" placeholder="例如：原裝電池*1, 充電線, 充電器" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] focus:outline-none focus:border-[#52525b]" />
         </div>
       </div>
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="closeEquipmentModal()" class="flex-1 py-2.5 rounded-2xl bg-[#1e1e24] text-zinc-300 font-semibold text-sm">取消</button>
-        <button onclick="saveEquipmentModal()" class="flex-1 py-2.5 rounded-2xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm">儲存器材</button>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeEquipmentModal()" class="flex-1 py-2 rounded-md bg-[#1a1a1f] text-[#a1a1aa] font-medium text-xs border border-[#26262c]">取消</button>
+        <button onclick="saveEquipmentModal()" class="flex-1 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs">儲存器材</button>
       </div>
     </div>
   </div>
 
-  <!-- Admin Manual Schedule Registration Modal -->
-  <div id="manual-schedule-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#16161a] border border-zinc-800 w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-zinc-100">登記已借出檔期（管理員排程）</h3>
-        <button onclick="closeManualScheduleModal()" class="p-1.5 rounded-full bg-[#1e1e24] text-zinc-400">
+  <!-- ==================== ADMIN MANUAL SCHEDULE MODAL ==================== -->
+  <div id="manual-schedule-modal" onclick="handleBackdropClose(event, closeManualScheduleModal)" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-[#121214] border border-[#242429] w-full max-w-md rounded-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#202025] pb-3">
+        <h3 class="text-base font-semibold text-[#f2f2f0]">登記已借出檔期</h3>
+        <button onclick="closeManualScheduleModal()" class="p-1.5 rounded text-[#8a8a93] hover:text-[#f2f2f0]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-semibold text-zinc-400 mb-1">選擇器材 *</label>
-          <select id="ms-eq-id" class="w-full px-3 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400"></select>
+          <label class="block text-xs text-[#9a9aa2] mb-1">選擇器材 *</label>
+          <select id="ms-eq-id" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] focus:outline-none focus:border-[#52525b]"></select>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">借出日期 *</label>
-            <input type="date" id="ms-start" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+            <label class="block text-xs text-[#9a9aa2] mb-1">借出日期 *</label>
+            <input type="date" id="ms-start" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] font-mono text-xs focus:outline-none focus:border-[#52525b]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">預計歸還 *</label>
-            <input type="date" id="ms-end" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+            <label class="block text-xs text-[#9a9aa2] mb-1">預計歸還 *</label>
+            <input type="date" id="ms-end" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] font-mono text-xs focus:outline-none focus:border-[#52525b]" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">借用人姓名 *</label>
-            <input type="text" id="ms-name" placeholder="例如：王小明" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+            <label class="block text-xs text-[#9a9aa2] mb-1">借用人姓名 *</label>
+            <input type="text" id="ms-name" placeholder="例如：王小明" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] focus:outline-none focus:border-[#52525b]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">借出數量 *</label>
-            <input type="number" id="ms-qty" min="1" value="1" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+            <label class="block text-xs text-[#9a9aa2] mb-1">借出數量 *</label>
+            <input type="number" id="ms-qty" min="1" value="1" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] font-mono focus:outline-none focus:border-[#52525b]" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-zinc-400 mb-1">借用人 Email（選填，填寫可啟用歸還前一天自動提醒）</label>
-          <input type="email" id="ms-email" placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-700 text-zinc-100 focus:outline-none focus:border-zinc-400" />
+          <label class="block text-xs text-[#9a9aa2] mb-1">借用人 Email（選填，可啟用歸還前一天提醒）</label>
+          <input type="email" id="ms-email" placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#26262c] text-[#f2f2f0] focus:outline-none focus:border-[#52525b]" />
         </div>
       </div>
-      <div class="flex gap-2.5 pt-2">
-        <button onclick="closeManualScheduleModal()" class="flex-1 py-2.5 rounded-2xl bg-[#1e1e24] text-zinc-300 font-semibold text-sm">取消</button>
-        <button onclick="saveManualSchedule()" class="flex-1 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm">加入檔期</button>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeManualScheduleModal()" class="flex-1 py-2 rounded-md bg-[#1a1a1f] text-[#a1a1aa] font-medium text-xs border border-[#26262c]">取消</button>
+        <button onclick="saveManualSchedule()" class="flex-1 py-2 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs">加入檔期</button>
       </div>
     </div>
   </div>
@@ -516,9 +680,57 @@
     let logoClickTimer = null;
     let returningRecordId = null;
 
-    // Shared Rental Date State
     let rentalStartDate = "";
     let rentalEndDate = "";
+
+    let formDraft = {
+      name: "",
+      contact: "",
+      email: "",
+      note: ""
+    };
+
+    // ==================== HELPERS ====================
+    function handleBackdropClose(event, closeFn) {
+      if (event.target === event.currentTarget) {
+        closeFn();
+      }
+    }
+
+    function closeAllModalsOnEsc(event) {
+      if (event.key !== "Escape") return;
+      closeMobileCart();
+      closeScheduleModal();
+      closeReceiptModal();
+      closeReturnModal();
+      closeEquipmentModal();
+      closeManualScheduleModal();
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function handleSearchInput() {
+      const input = document.getElementById("search-input");
+      const clearBtn = document.getElementById("search-clear-btn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !input.value.trim());
+      }
+      renderEquipmentList();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById("search-input");
+      const clearBtn = document.getElementById("search-clear-btn");
+      if (input) input.value = "";
+      if (clearBtn) clearBtn.classList.add("hidden");
+      renderEquipmentList();
+    }
 
     // ==================== DATE HELPERS ====================
     function formatDateISO(dateObj) {
@@ -639,15 +851,24 @@
       const topBadgeEl = document.getElementById("top-duration-badge");
       if (topStartWdEl) topStartWdEl.textContent = startWd;
       if (topEndWdEl) topEndWdEl.textContent = endWd;
-      if (topBadgeEl) topBadgeEl.textContent = `共計借用 ${days} 天`;
+      if (topBadgeEl) topBadgeEl.textContent = `共 ${days} 天`;
+
+      const headerDatePill = document.getElementById("header-date-pill");
+      const headerDaysPill = document.getElementById("header-days-pill");
+      if (headerDatePill && rentalStartDate && rentalEndDate) {
+        headerDatePill.textContent = `${formatShortDate(rentalStartDate)} – ${formatShortDate(rentalEndDate)}`;
+      }
+      if (headerDaysPill) {
+        headerDaysPill.textContent = `${days} 天`;
+      }
 
       [1, 2, 3, 7].forEach(d => {
         const btn = document.getElementById(`preset-${d}`);
         if (!btn) return;
         if (days === d) {
-          btn.className = "preset-btn py-2 px-2 rounded-xl text-xs font-bold border border-zinc-200 bg-zinc-100 text-zinc-950 transition";
+          btn.className = "preset-btn px-2.5 py-1 rounded text-xs font-semibold bg-[#242429] text-[#f2f2f0] transition";
         } else {
-          btn.className = "preset-btn py-2 px-2 rounded-xl text-xs font-semibold border border-zinc-800 bg-[#1e1e24] text-zinc-300 hover:border-zinc-600 transition";
+          btn.className = "preset-btn px-2.5 py-1 rounded text-xs font-medium text-[#8e8e96] hover:text-[#ededeb] transition";
         }
       });
 
@@ -655,7 +876,7 @@
       if (mobileDatesEl && rentalStartDate && rentalEndDate) {
         const sShort = rentalStartDate.replace(/-/g, "/");
         const eShort = rentalEndDate.slice(5).replace(/-/g, "/");
-        mobileDatesEl.textContent = `📅 ${sShort} ~ ${eShort} (${days}天)`;
+        mobileDatesEl.textContent = `${sShort} – ${eShort} (${days}天)`;
       }
 
       ["desktop", "mobile"].forEach(prefix => {
@@ -688,7 +909,6 @@
         borrowRecords = [];
       }
 
-      // Secret 5-tap admin unlock on logo
       document.getElementById("brand-logo").addEventListener("click", () => {
         logoClickCount++;
         clearTimeout(logoClickTimer);
@@ -710,10 +930,11 @@
         }
       });
 
+      window.addEventListener("keydown", closeAllModalsOnEsc);
+
       initDefaultDates();
       renderAll();
 
-      // 向雲端抓取最新同步資料
       await loadFromCloud();
     }
 
@@ -778,7 +999,7 @@
       }
     }
 
-    // ==================== SCHEDULE & AVAILABILITY CALCULATIONS ====================
+    // ==================== SCHEDULE & AVAILABILITY ====================
     function getActiveBookingsForEquipment(eqId) {
       return borrowRecords
         .filter(r => r.status === "borrowed")
@@ -856,7 +1077,7 @@
         return {
           status: "all_free",
           badgeText: "全時段可借",
-          detailText: `${formatShortDate(rentalStartDate)}~${formatShortDate(rentalEndDate)} 檔期充裕`,
+          detailText: `${formatShortDate(rentalStartDate)} – ${formatShortDate(rentalEndDate)} 檔期充裕`,
           nextWindow: null,
           overlappingBookings: []
         };
@@ -869,12 +1090,12 @@
       if (availInSelected > 0) {
         const rangeLabels = bookings
           .slice(0, 2)
-          .map(b => `${formatShortDate(b.startDate)}~${formatShortDate(b.endDate)}`)
+          .map(b => `${formatShortDate(b.startDate)}–${formatShortDate(b.endDate)}`)
           .join("、");
         return {
           status: "partial_free",
-          badgeText: `所選時段可借 (${availInSelected}件)`,
-          detailText: `已預約：${rangeLabels}`,
+          badgeText: `所選時段可借 ${availInSelected} 件`,
+          detailText: `其他已預約：${rangeLabels}`,
           nextWindow: null,
           overlappingBookings: overlapping
         };
@@ -884,15 +1105,15 @@
       const searchStart = rentalStartDate >= todayStr ? rentalStartDate : todayStr;
       const nextWin = findNextAvailableWindow(eq.id, searchStart, days);
       const busyLabel = overlapping
-        .map(b => `${formatShortDate(b.startDate)}~${formatShortDate(b.endDate)}`)
+        .map(b => `${formatShortDate(b.startDate)}–${formatShortDate(b.endDate)}`)
         .join("、");
 
       return {
         status: "booked",
         badgeText: `${busyLabel} 已借出`,
         detailText: nextWin
-          ? `最快可借：${formatShortDate(nextWin.startDate)} ~ ${formatShortDate(nextWin.endDate)} (連借${days}天)`
-          : "近期 45 天內暫無連續空檔",
+          ? `最快可借：${formatShortDate(nextWin.startDate)}–${formatShortDate(nextWin.endDate)}`
+          : "近期 45 天內無連續空檔",
         nextWindow: nextWin,
         overlappingBookings: overlapping
       };
@@ -939,13 +1160,17 @@
       const container = document.getElementById("category-tabs");
       container.innerHTML = categories.map(cat => {
         const active = selectedCategory === cat;
+        const count = cat === "全部"
+          ? equipmentList.length
+          : equipmentList.filter(e => e.category === cat).length;
         return `
-          <button onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+          <button onclick="selectCategory('${cat}')" class="px-3 py-1.5 rounded-md text-xs whitespace-nowrap transition border ${
             active
-              ? "bg-zinc-100 text-zinc-950 border-zinc-100 shadow-sm font-bold"
-              : "bg-[#16161a] text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-zinc-100"
+              ? "bg-[#ededeb] text-[#0b0b0c] border-[#ededeb] font-semibold"
+              : "bg-[#121214] text-[#9a9aa2] border-[#222227] hover:border-[#36363e] hover:text-[#ededeb] font-medium"
           }">
-            ${cat}
+            <span>${cat}</span>
+            <span class="font-mono text-[11px] ml-1 ${active ? "text-[#52525b]" : "text-[#5c5c64]"}">${count}</span>
           </button>
         `;
       }).join("");
@@ -975,8 +1200,8 @@
       const grid = document.getElementById("equipment-grid");
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-[#16161a] border border-zinc-800 rounded-3xl p-8 text-center text-zinc-400 text-sm">
-            找不到符合條件的器材，請嘗試清除搜尋條件或切換其他借用日期。
+          <div class="col-span-full bg-[#121214] border border-[#222227] rounded-lg p-8 text-center text-sm text-[#8a8a93]">
+            找不到符合條件的器材，請清除搜尋或調整借用日期。
           </div>
         `;
         return;
@@ -989,92 +1214,104 @@
         const isOut = avail <= 0;
         const sched = getEquipmentScheduleSummary(eq);
 
-        const schedBoxStyle =
+        const dotColor =
           sched.status === "booked"
-            ? "bg-rose-500/10 border-rose-500/30 text-rose-200"
+            ? "bg-[#f87171]"
             : sched.status === "partial_free"
-            ? "bg-amber-500/10 border-amber-500/30 text-amber-200"
-            : "bg-emerald-500/10 border-emerald-500/25 text-emerald-200";
+            ? "bg-[#fbbf24]"
+            : "bg-[#4ade80]";
 
-        const schedDotStyle =
+        const statusTextColor =
           sched.status === "booked"
-            ? "bg-rose-400"
+            ? "text-[#fca5a5]"
             : sched.status === "partial_free"
-            ? "bg-amber-400"
-            : "bg-emerald-400";
+            ? "text-[#fcd34d]"
+            : "text-[#a1a1aa]";
+
+        const cardBorder = inCart > 0
+          ? "border-[#ededeb]"
+          : isOut
+          ? "border-white/[0.07] opacity-75"
+          : "border-white/[0.08] hover:border-white/[0.22]";
 
         return `
-          <div class="bg-[#16161a] border ${inCart > 0 ? "border-zinc-300 ring-1 ring-zinc-300/20" : isOut ? "border-rose-500/30" : "border-zinc-800/90"} rounded-3xl p-5 flex flex-col justify-between gap-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:border-zinc-700 transition">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1e1e24] text-zinc-400 border border-zinc-800">${eq.category}</span>
+          <article class="studio-card border ${cardBorder} rounded-lg p-4 flex flex-col justify-between gap-3.5 transition-colors">
+            <div class="space-y-2.5">
+              <!-- Top metadata row -->
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-[#7c7c85]">${eq.category}</span>
                 ${
                   isOut
-                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">該時段已借出</span>`
-                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">可借 ${avail} / ${eq.totalQty}</span>`
+                    ? `<span class="inline-flex items-center gap-1.5 text-[#f87171] font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f87171]"></span>
+                        <span>已借出</span>
+                      </span>`
+                    : `<span class="inline-flex items-center gap-1.5 text-[#d4d4d8] font-mono tabular-nums">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+                        <span>可借 ${avail}/${eq.totalQty}</span>
+                      </span>`
                 }
               </div>
-              <h3 class="text-base font-bold text-zinc-100 leading-snug">${eq.name}</h3>
+
+              <!-- Title -->
+              <h3 class="text-[15px] font-semibold text-[#f2f2f0] leading-snug tracking-tight">${eq.name}</h3>
+
+              <!-- Accessories -->
               ${
                 eq.accessories && eq.accessories.length > 0
-                  ? `<div class="mt-2 flex flex-wrap gap-1.5">
-                      ${eq.accessories.map(acc => `<span class="px-2 py-0.5 rounded-lg bg-[#1e1e24] text-zinc-400 text-[11px] font-medium border border-zinc-800/80">${acc}</span>`).join("")}
+                  ? `<div class="flex flex-wrap gap-1.5">
+                      ${eq.accessories.map(acc => `<span class="px-2 py-0.5 rounded bg-[#1a1a1e] text-[#9a9aa2] text-[11px]">${acc}</span>`).join("")}
                     </div>`
                   : ""
               }
 
-              <!-- Available Schedule Box under each item -->
-              <div class="mt-3 rounded-2xl border p-3 text-xs ${schedBoxStyle}">
+              <!-- Subtle Neutral Schedule Row -->
+              <div class="bg-[#0d0d0f] border border-[#1f1f24] rounded-md px-3 py-2 text-xs space-y-0.5">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 font-semibold min-w-0">
-                    <span class="w-2 h-2 rounded-full shrink-0 ${schedDotStyle}"></span>
-                    <span class="truncate">${sched.badgeText}</span>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}"></span>
+                    <span class="truncate font-medium ${statusTextColor}">${sched.badgeText}</span>
                   </div>
-                  <button type="button" onclick="openScheduleModal('${eq.id}')" class="shrink-0 underline font-semibold opacity-85 hover:opacity-100 text-[11px]">
-                    查看檔期
-                  </button>
-                </div>
-                <div class="mt-1 text-[11px] opacity-90 flex items-center justify-between gap-2">
-                  <span>${sched.detailText}</span>
                   ${
                     sched.nextWindow
-                      ? `<button type="button" onclick="applySuggestedWindow('${sched.nextWindow.startDate}', '${sched.nextWindow.endDate}')" class="shrink-0 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-950 font-bold text-[10px] hover:bg-white transition shadow-sm">
+                      ? `<button type="button" onclick="applySuggestedWindow('${sched.nextWindow.startDate}', '${sched.nextWindow.endDate}')" class="shrink-0 px-2 py-0.5 rounded bg-[#ededeb] text-[#0b0b0c] font-semibold text-[10px] hover:bg-white transition">
                           改借此時段
                         </button>`
                       : ""
                   }
                 </div>
+                <div class="text-[11px] text-[#6e6e77] font-mono truncate">${sched.detailText}</div>
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-zinc-800/80 flex items-center justify-between gap-2">
-              <button type="button" onclick="openScheduleModal('${eq.id}')" class="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-100 font-semibold transition">
-                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-                <span>可用檔期表</span>
+            <!-- Footer -->
+            <div class="pt-3 border-t border-[#1e1e23] flex items-center justify-between gap-2">
+              <button type="button" onclick="openScheduleModal('${eq.id}')" class="text-xs text-[#8a8a93] hover:text-[#f2f2f0] transition">
+                查看檔期
               </button>
               ${
                 inCart > 0
-                  ? `<div class="flex items-center gap-2 bg-[#1e1e24] border border-zinc-700 rounded-full px-2 py-1">
-                      <button onclick="updateCartQty('${eq.id}', -1)" class="w-6 h-6 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold flex items-center justify-center">-</button>
-                      <span class="text-sm font-bold text-white min-w-[1.25rem] text-center">${inCart}</span>
-                      <button onclick="updateCartQty('${eq.id}', 1)" ${remainingToSelect <= 0 ? "disabled" : ""} class="w-6 h-6 rounded-full bg-zinc-100 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-950 font-bold flex items-center justify-center">+</button>
+                  ? `<div class="inline-flex items-center gap-1 bg-[#0d0d0f] border border-[#2d2d34] rounded-md p-0.5">
+                      <button onclick="updateCartQty('${eq.id}', -1)" class="w-6 h-6 rounded hover:bg-[#1e1e24] text-[#ededeb] text-xs font-semibold flex items-center justify-center">-</button>
+                      <span class="text-xs font-mono font-semibold text-[#f2f2f0] min-w-[1.5rem] text-center tabular-nums">${inCart}</span>
+                      <button onclick="updateCartQty('${eq.id}', 1)" ${remainingToSelect <= 0 ? "disabled" : ""} class="w-6 h-6 rounded bg-[#ededeb] disabled:bg-[#1e1e24] disabled:text-[#52525b] text-[#0b0b0c] text-xs font-semibold flex items-center justify-center">+</button>
                     </div>`
-                  : `<button onclick="addToCart('${eq.id}')" ${isOut ? "disabled" : ""} class="px-4 py-2 rounded-full text-xs font-bold transition ${
+                  : `<button onclick="addToCart('${eq.id}')" ${isOut ? "disabled" : ""} class="px-3.5 py-1.5 rounded-md text-xs font-semibold transition ${
                       isOut
-                        ? "bg-[#1e1e24] text-zinc-600 cursor-not-allowed border border-zinc-800"
-                        : "bg-zinc-100 hover:bg-white text-zinc-950 shadow-sm active:scale-95"
+                        ? "bg-[#19191d] text-[#52525b] cursor-not-allowed"
+                        : "bg-[#ededeb] hover:bg-white text-[#0b0b0c]"
                     }">
-                      ${isOut ? "此時段已借滿" : "+ 加入借用單"}
+                      ${isOut ? "已借滿" : "+ 加入借用單"}
                     </button>`
               }
             </div>
-          </div>
+          </article>
         `;
       }).join("");
       lucide.createIcons();
     }
 
-    // ==================== SCHEDULE MODAL (14-DAY CALENDAR VIEW WITH DIRECT DATE PICKING) ====================
+    // ==================== SCHEDULE MODAL ====================
     let scheduleModalEqId = null;
     let schedulePickStep = "start";
 
@@ -1141,62 +1378,62 @@
           : "已借出";
 
         timelineCells.push(`
-          <button type="button" onclick="handleTimelineDateClick('${dStr}')" ${!isFree ? "disabled" : ""} class="rounded-2xl p-2 border text-center transition ${
+          <button type="button" onclick="handleTimelineDateClick('${dStr}')" ${!isFree ? "disabled" : ""} class="rounded-md py-2 px-1 border text-center transition ${
             !isFree
-              ? "bg-rose-500/15 border-rose-500/35 text-rose-300 opacity-65 cursor-not-allowed"
+              ? "bg-[#1a1314] border-[#331e21] text-[#f87171]/70 cursor-not-allowed"
               : isSelected
-              ? "bg-zinc-100 border-zinc-100 text-zinc-950 ring-2 ring-zinc-300 cursor-pointer"
-              : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+              ? "bg-[#ededeb] border-[#ededeb] text-[#0b0b0c] cursor-pointer"
+              : "bg-[#0d0d0f] border-[#242429] text-[#ededeb] hover:border-[#4b4b55] cursor-pointer"
           }">
-            <div class="text-[10px] ${isSelected && isFree ? "text-zinc-600" : "text-zinc-400"}">${getWeekdayZh(dStr)}</div>
-            <div class="font-bold text-xs ${isSelected && isFree ? "text-zinc-950" : "text-zinc-100"} my-0.5">${formatShortDate(dStr)}</div>
-            <div class="text-[10px] font-bold ${isSelected && isFree ? "text-zinc-950" : ""}">${tagLabel}</div>
+            <div class="text-[10px] ${isSelected && isFree ? "text-[#52525b]" : "text-[#71717a]"}">${getWeekdayZh(dStr)}</div>
+            <div class="font-mono font-semibold text-xs ${isSelected && isFree ? "text-[#0b0b0c]" : !isFree ? "text-[#fca5a5]" : "text-[#f2f2f0]"} my-0.5 tabular-nums">${formatShortDate(dStr)}</div>
+            <div class="text-[10px] font-medium ${isSelected && isFree ? "text-[#18181b]" : isFree ? "text-[#4ade80]" : "text-[#f87171]"}">${tagLabel}</div>
           </button>
         `);
       }
 
       const bookingsHTML = bookings.length === 0
-        ? `<div class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 text-xs text-emerald-300 font-semibold">
-            ✅ 目前無任何已預約借出紀錄，近期所有時段皆可直接借用！
+        ? `<div class="bg-[#0d0d0f] border border-[#202025] rounded-md px-3.5 py-2.5 text-xs text-[#a1a1aa]">
+            目前無已預約紀錄，近期皆可直接借用。
           </div>`
         : `<div class="space-y-1.5">
             ${bookings.map(b => `
-              <div class="flex items-center justify-between bg-rose-500/10 border border-rose-500/30 rounded-2xl px-3.5 py-2 text-xs">
-                <span class="text-rose-300 font-semibold">🔴 ${b.startDate} ~ ${b.endDate}</span>
-                <span class="text-zinc-400">已借 ${b.qty} 件${isAdmin ? ` (${b.borrowerName})` : ""}</span>
+              <div class="flex items-center justify-between bg-[#171213] border border-[#301e21] rounded-md px-3 py-2 text-xs">
+                <span class="text-[#fca5a5] font-mono">${b.startDate} – ${b.endDate}</span>
+                <span class="text-[#9a9aa2]">已借 ${b.qty} 件${isAdmin ? ` · ${b.borrowerName}` : ""}</span>
               </div>
             `).join("")}
           </div>`;
 
       const suggestionHTML = nextWin
-        ? `<div class="bg-[#1e1e24] border border-zinc-700 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        ? `<div class="bg-[#0d0d0f] border border-[#242429] rounded-md p-3 flex items-center justify-between gap-3">
             <div class="text-xs">
-              <div class="text-zinc-200 font-bold">💡 推薦可用檔期（連借 ${days} 天）</div>
-              <div class="text-zinc-400 font-semibold mt-0.5">${nextWin.startDate} (${getWeekdayZh(nextWin.startDate)}) ~ ${nextWin.endDate} (${getWeekdayZh(nextWin.endDate)})</div>
+              <div class="text-[#ededeb] font-medium">可用檔期（連借 ${days} 天）</div>
+              <div class="text-[#8a8a93] font-mono mt-0.5">${nextWin.startDate} (${getWeekdayZh(nextWin.startDate)}) – ${nextWin.endDate} (${getWeekdayZh(nextWin.endDate)})</div>
             </div>
-            <button type="button" onclick="applySuggestedWindow('${nextWin.startDate}', '${nextWin.endDate}'); closeScheduleModal();" class="px-3.5 py-2 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-xs shrink-0 transition">
-              套用此時段
+            <button type="button" onclick="applySuggestedWindow('${nextWin.startDate}', '${nextWin.endDate}'); closeScheduleModal();" class="px-3 py-1.5 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs shrink-0 transition">
+              套用
             </button>
           </div>`
-        : `<div class="bg-rose-500/10 border border-rose-500/30 rounded-2xl p-3 text-xs text-rose-300">
-            未來 45 天內暫無連續 ${days} 天的空檔，建議縮短借用天數試試。
+        : `<div class="bg-[#171213] border border-[#301e21] rounded-md p-3 text-xs text-[#fca5a5]">
+            未來 45 天內暫無連續 ${days} 天的空檔，建議調整借用天數。
           </div>`;
 
       document.getElementById("sched-modal-body").innerHTML = `
         <div>
-          <div class="text-xs font-semibold text-zinc-400 mb-1.5">已佔用借出時段：</div>
+          <div class="text-xs text-[#8a8a93] mb-1.5">已佔用時段</div>
           ${bookingsHTML}
         </div>
 
         ${suggestionHTML}
 
         <div>
-          <div class="flex items-center justify-between gap-2 text-xs mb-2">
-            <span class="font-semibold text-zinc-200">未來 14 天檔期（點選日期直接設定借還）</span>
-            <span class="text-[11px] text-emerald-400 font-semibold">${
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+            <span class="font-medium text-[#ededeb]">未來 14 天檔期（點選日期設定借還）</span>
+            <span class="text-[11px] text-[#9a9aa2] font-mono">${
               schedulePickStep === "start"
-                ? `目前：${formatShortDate(rentalStartDate)}~${formatShortDate(rentalEndDate)}（點選起租日）`
-                : `起租 ${formatShortDate(rentalStartDate)}（請點選歸還日）`
+                ? `${formatShortDate(rentalStartDate)}–${formatShortDate(rentalEndDate)} · 選起租日`
+                : `起租 ${formatShortDate(rentalStartDate)} · 選歸還日`
             }</span>
           </div>
           <div class="grid grid-cols-7 gap-1.5">
@@ -1212,7 +1449,15 @@
       document.getElementById("schedule-modal").classList.add("hidden");
     }
 
-    // ==================== CART & FORM RENDERING ====================
+    // ==================== CART & FORM ====================
+    function updateDraftField(field, value) {
+      formDraft[field] = value;
+      ["desktop", "mobile"].forEach(p => {
+        const el = document.getElementById(`${p}-borrower-${field}`);
+        if (el && el.value !== value) el.value = value;
+      });
+    }
+
     function addToCart(eqId) {
       const eq = equipmentList.find(e => e.id === eqId);
       if (!eq) return;
@@ -1271,34 +1516,38 @@
       const totalSelected = cart.reduce((s, c) => s + c.qty, 0);
 
       const cartItemsHTML = cart.length === 0
-        ? `<div class="bg-[#1e1e24] border border-dashed border-zinc-700 rounded-2xl p-5 text-center text-xs text-zinc-400">
-            尚未選擇任何器材，請從左側列表點擊「+ 加入借用單」
+        ? `<div class="bg-[#0d0d0f] border border-dashed border-[#26262c] rounded-md p-5 text-center text-xs text-[#6e6e77]">
+            尚未選擇器材，請從左側加入。
           </div>`
         : cart.map(item => {
             const eq = equipmentList.find(e => e.id === item.eqId);
             if (!eq) return "";
             const avail = getAvailableQty(eq.id);
             return `
-              <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-3.5 space-y-2">
+              <div class="bg-[#0d0d0f] border border-[#222227] rounded-md p-3 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="font-bold text-sm text-zinc-100">${eq.name}</div>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="updateCartQty('${eq.id}', -1)" class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-200 text-xs font-bold">-</button>
-                    <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
-                    <button type="button" onclick="updateCartQty('${eq.id}', 1)" ${item.qty >= avail ? "disabled" : ""} class="w-6 h-6 rounded-full bg-zinc-100 disabled:bg-zinc-800 text-zinc-950 text-xs font-bold">+</button>
+                  <div class="font-medium text-xs text-[#f2f2f0]">${eq.name}</div>
+                  <div class="inline-flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="updateCartQty('${eq.id}', -1)" class="w-5 h-5 rounded bg-[#1b1b20] text-[#d4d4d8] text-xs font-semibold flex items-center justify-center">-</button>
+                    <span class="text-xs font-mono font-semibold text-[#f2f2f0] w-5 text-center tabular-nums">${item.qty}</span>
+                    <button type="button" onclick="updateCartQty('${eq.id}', 1)" ${item.qty >= avail ? "disabled" : ""} class="w-5 h-5 rounded bg-[#ededeb] disabled:bg-[#1b1b20] disabled:text-[#52525b] text-[#0b0b0c] text-xs font-semibold flex items-center justify-center">+</button>
                   </div>
                 </div>
-                <div class="flex flex-wrap gap-1">
-                  ${item.customAccessories.map((acc, idx) => `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#16161a] text-[11px] text-zinc-300 border border-zinc-800">
-                      ${acc}
-                      <button type="button" onclick="removeCustomAccessory('${eq.id}', ${idx})" class="text-zinc-500 hover:text-rose-400">×</button>
-                    </span>
-                  `).join("")}
-                </div>
-                <div class="flex gap-1.5 pt-1">
-                  <input type="text" id="${prefix}-acc-input-${eq.id}" placeholder="補充隨附配件 (如: 多帶1顆電池)" class="flex-1 px-3 py-1.5 rounded-xl bg-[#16161a] border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-zinc-500" />
-                  <button type="button" onclick="addCustomAccessory('${eq.id}', '${prefix}')" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200">+ 配件</button>
+                ${
+                  item.customAccessories.length > 0
+                    ? `<div class="flex flex-wrap gap-1">
+                        ${item.customAccessories.map((acc, idx) => `
+                          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#17171b] text-[11px] text-[#a1a1aa]">
+                            ${acc}
+                            <button type="button" onclick="removeCustomAccessory('${eq.id}', ${idx})" class="text-[#686870] hover:text-[#f87171]">×</button>
+                          </span>
+                        `).join("")}
+                      </div>`
+                    : ""
+                }
+                <div class="flex gap-1.5">
+                  <input type="text" id="${prefix}-acc-input-${eq.id}" placeholder="補充隨附配件" class="flex-1 px-2.5 py-1 rounded bg-[#121214] border border-[#242429] text-xs text-[#f2f2f0] placeholder-[#5c5c64] focus:outline-none focus:border-[#52525b]" />
+                  <button type="button" onclick="addCustomAccessory('${eq.id}', '${prefix}')" class="px-2.5 py-1 rounded bg-[#1b1b20] hover:bg-[#24242a] border border-[#2a2a31] text-[11px] text-[#d4d4d8] shrink-0">+ 配件</button>
                 </div>
               </div>
             `;
@@ -1306,60 +1555,56 @@
 
       return `
         <form onsubmit="submitBorrowRequest(event, '${prefix}')" class="space-y-4">
-          <div class="hidden lg:flex items-center justify-between border-b border-zinc-800 pb-3.5">
-            <div class="flex items-center gap-2">
-              <i data-lucide="clipboard-list" class="w-5 h-5 text-zinc-200"></i>
-              <h3 class="font-bold text-base text-zinc-100">器材借用申請單</h3>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-200 text-xs font-bold border border-zinc-700">${totalSelected} 件</span>
+          <div class="hidden lg:flex items-center justify-between border-b border-[#202025] pb-3">
+            <h3 class="font-semibold text-sm text-[#f2f2f0]">器材借用申請單</h3>
+            <span class="font-mono text-xs text-[#9a9aa2] tabular-nums">${totalSelected} 件</span>
           </div>
 
-          <!-- Selected Equipment List -->
-          <div class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+          <!-- Selected Items -->
+          <div class="space-y-2 max-h-52 overflow-y-auto pr-0.5">
             ${cartItemsHTML}
           </div>
 
-          <!-- Synced Date Range Box inside Cart -->
-          <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-3.5 space-y-2.5">
+          <!-- Synced Date Box -->
+          <div class="bg-[#0d0d0f] border border-[#222227] rounded-md p-3 space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-zinc-200">📅 借用日期區間</span>
-              <span id="${prefix}-cart-days" class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-950 font-bold">${days} 天</span>
+              <span class="text-[#9a9aa2]">借用區間</span>
+              <span id="${prefix}-cart-days" class="font-mono text-[#ededeb] tabular-nums">${days} 天</span>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">借出日期 *</label>
-                <input type="date" id="${prefix}-start-date" value="${rentalStartDate}" onchange="syncDatesFromCart('${prefix}', 'start')" required class="w-full px-2.5 py-1.5 rounded-xl bg-[#16161a] border border-zinc-700 text-xs text-zinc-100 font-semibold focus:outline-none focus:border-zinc-400" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#121214] border border-[#242429] focus-within:border-[#52525b]">
+                <label for="${prefix}-start-date" class="text-[11px] text-[#8a8a93] shrink-0">借出 *</label>
+                <input type="date" id="${prefix}-start-date" value="${rentalStartDate}" onchange="syncDatesFromCart('${prefix}', 'start')" required class="bg-transparent text-xs font-mono text-[#f2f2f0] focus:outline-none text-right" />
               </div>
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">預計歸還 *</label>
-                <input type="date" id="${prefix}-end-date" value="${rentalEndDate}" min="${rentalStartDate}" onchange="syncDatesFromCart('${prefix}', 'end')" required class="w-full px-2.5 py-1.5 rounded-xl bg-[#16161a] border border-zinc-700 text-xs text-zinc-100 font-semibold focus:outline-none focus:border-zinc-400" />
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#121214] border border-[#242429] focus-within:border-[#52525b]">
+                <label for="${prefix}-end-date" class="text-[11px] text-[#8a8a93] shrink-0">歸還 *</label>
+                <input type="date" id="${prefix}-end-date" value="${rentalEndDate}" min="${rentalStartDate}" onchange="syncDatesFromCart('${prefix}', 'end')" required class="bg-transparent text-xs font-mono text-[#f2f2f0] focus:outline-none text-right" />
               </div>
             </div>
           </div>
 
           <!-- Borrower Details -->
-          <div class="space-y-3">
+          <div class="space-y-2.5">
             <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">借用人姓名 / 單位 *</label>
-              <input type="text" id="${prefix}-borrower-name" required placeholder="請輸入您的姓名" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition" />
+              <label class="block text-xs text-[#9a9aa2] mb-1">借用人姓名 / 單位 *</label>
+              <input type="text" id="${prefix}-borrower-name" value="${escapeAttr(formDraft.name)}" oninput="updateDraftField('name', this.value)" required placeholder="請輸入姓名" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#242429] text-sm text-[#f2f2f0] placeholder-[#585860] focus:outline-none focus:border-[#52525b] transition" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">聯絡電話 / IG / 通訊方式 *</label>
-              <input type="text" id="${prefix}-borrower-contact" required placeholder="方便聯繫取件與歸還的資訊" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition" />
+              <label class="block text-xs text-[#9a9aa2] mb-1">聯絡電話 / IG *</label>
+              <input type="text" id="${prefix}-borrower-contact" value="${escapeAttr(formDraft.contact)}" oninput="updateDraftField('contact', this.value)" required placeholder="方便聯繫取件與歸還" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#242429] text-sm text-[#f2f2f0] placeholder-[#585860] focus:outline-none focus:border-[#52525b] transition" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">電子信箱 (Email，寄送借用與歸還通知) *</label>
-              <input type="email" id="${prefix}-borrower-email" required placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition" />
+              <label class="block text-xs text-[#9a9aa2] mb-1">電子信箱（接收借還通知）*</label>
+              <input type="email" id="${prefix}-borrower-email" value="${escapeAttr(formDraft.email)}" oninput="updateDraftField('email', this.value)" required placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#242429] text-sm text-[#f2f2f0] placeholder-[#585860] focus:outline-none focus:border-[#52525b] transition" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">拍攝用途 / 備註（選填）</label>
-              <textarea id="${prefix}-borrower-note" rows="2" placeholder="例如：畢業製作拍攝、活動紀錄..." class="w-full px-3.5 py-2 rounded-2xl bg-[#1e1e24] border border-zinc-800 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition"></textarea>
+              <label class="block text-xs text-[#9a9aa2] mb-1">拍攝用途 / 備註（選填）</label>
+              <textarea id="${prefix}-borrower-note" oninput="updateDraftField('note', this.value)" rows="2" placeholder="例如：畢業製作、活動紀錄..." class="w-full px-3 py-2 rounded-md bg-[#0d0d0f] border border-[#242429] text-xs text-[#f2f2f0] placeholder-[#585860] focus:outline-none focus:border-[#52525b] transition">${escapeAttr(formDraft.note)}</textarea>
             </div>
           </div>
 
-          <button type="submit" id="${prefix}-submit-btn" class="w-full py-3 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>確認送出借用申請</span>
+          <button type="submit" id="${prefix}-submit-btn" class="w-full py-2.5 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-sm transition">
+            送出借用申請
           </button>
         </form>
       `;
@@ -1372,7 +1617,7 @@
       if (mobileContainer) mobileContainer.innerHTML = buildCartFormHTML("mobile");
     }
 
-    // ==================== SUBMIT TO FORMSPREE, CLOUD & EMAIL ====================
+    // ==================== SUBMIT ====================
     async function submitBorrowRequest(event, prefix) {
       event.preventDefault();
       if (cart.length === 0) {
@@ -1396,7 +1641,7 @@
       const submitBtn = document.getElementById(`${prefix}-submit-btn`);
       const originalBtnHTML = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>正在送出申請通知...</span>`;
+      submitBtn.textContent = "送出中...";
 
       const itemsSummaryList = cart.map(item => {
         const eq = equipmentList.find(e => e.id === item.eqId);
@@ -1460,18 +1705,19 @@
         sendEmailNotification("notify_borrower", newRecord);
 
         document.getElementById("receipt-content").innerHTML = `
-          <div class="flex justify-between"><span class="text-zinc-400">借用人：</span><span class="font-bold text-white">${name}</span></div>
-          <div class="flex justify-between"><span class="text-zinc-400">聯絡方式：</span><span class="text-zinc-200">${contact}</span></div>
-          <div class="flex justify-between"><span class="text-zinc-400">電子信箱：</span><span class="text-zinc-200">${email}</span></div>
-          <div class="flex justify-between"><span class="text-zinc-400">借用時段：</span><span class="font-bold text-emerald-400">${startDate} ~ ${endDate} (共 ${days} 天)</span></div>
-          <div class="border-t border-zinc-800 pt-2 mt-2">
-            <div class="text-zinc-400 mb-1">借用器材與隨附配件：</div>
-            <div class="space-y-1 text-zinc-100 font-medium whitespace-pre-line">${itemsSummaryList.join("\n")}</div>
+          <div class="flex justify-between gap-2"><span class="text-[#8a8a93]">借用人</span><span class="font-medium text-[#f2f2f0]">${name}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#8a8a93]">聯絡方式</span><span>${contact}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#8a8a93]">電子信箱</span><span class="font-mono text-[11px]">${email}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#8a8a93]">借用時段</span><span class="font-mono text-[#4ade80]">${startDate} – ${endDate} (${days} 天)</span></div>
+          <div class="border-t border-[#202025] pt-2.5 mt-2">
+            <div class="text-[#8a8a93] mb-1">借用器材與配件</div>
+            <div class="space-y-1 text-[#f2f2f0] whitespace-pre-line leading-relaxed">${itemsSummaryList.join("\n")}</div>
           </div>
-          ${note ? `<div class="border-t border-zinc-800 pt-2"><span class="text-zinc-400">備註：</span>${note}</div>` : ""}
+          ${note ? `<div class="border-t border-[#202025] pt-2"><span class="text-[#8a8a93]">備註：</span>${note}</div>` : ""}
         `;
 
         cart = [];
+        formDraft = { name: "", contact: "", email: "", note: "" };
         closeMobileCart();
         renderAll();
         document.getElementById("receipt-modal").classList.remove("hidden");
@@ -1479,17 +1725,16 @@
         alert("送出時發生網路錯誤，請稍後再試或確認網路連線。");
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHTML;
-        lucide.createIcons();
       }
     }
 
-    // ==================== BORROWED LIST, MANUAL SCHEDULE & RETURN ====================
+    // ==================== BORROWED LIST & RETURN ====================
     function renderBorrowedList() {
       const container = document.getElementById("borrowed-list");
       if (borrowRecords.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full bg-[#16161a] border border-zinc-800 rounded-3xl p-8 text-center text-sm text-zinc-400">
-            目前尚無借出紀錄。可點擊上方「+ 登記已借出檔期」手動登錄已確認借出的時段，或點右側「Formspree 線上回覆」查看遠端申請。
+          <div class="col-span-full bg-[#121214] border border-[#222227] rounded-lg p-8 text-center text-sm text-[#8a8a93]">
+            目前尚無借出紀錄。
           </div>
         `;
         return;
@@ -1502,38 +1747,38 @@
         let dueBadge = "";
         if (isBorrowed && rec.endDate) {
           if (rec.endDate < todayStr) {
-            dueBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">⚠️ 已逾期未還</span>`;
+            dueBadge = `<span class="text-[11px] text-[#f87171]">· 已逾期</span>`;
           } else if (rec.endDate === todayStr) {
-            dueBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">⏰ 今日應歸還</span>`;
+            dueBadge = `<span class="text-[11px] text-[#fbbf24]">· 今日應歸還</span>`;
           }
         }
 
         return `
-          <div class="bg-[#16161a] border ${isBorrowed ? "border-zinc-600" : "border-zinc-800"} rounded-3xl p-5 space-y-3 shadow-sm">
+          <div class="bg-[#121214] border ${isBorrowed ? "border-[#34343c]" : "border-[#202025]"} rounded-lg p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-base text-zinc-100">${rec.borrowerName}</span>
+                  <span class="font-semibold text-sm text-[#f2f2f0]">${rec.borrowerName}</span>
                   ${
                     isBorrowed
-                      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">借用中</span>`
-                      : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">已歸還</span>`
+                      ? `<span class="text-[11px] text-[#fbbf24]">借用中</span>`
+                      : `<span class="text-[11px] text-[#4ade80]">已歸還</span>`
                   }
                   ${dueBadge}
                 </div>
-                <div class="text-xs text-zinc-400 mt-0.5">聯絡：${rec.contact}${rec.email ? ` ｜ ${rec.email}` : ""}</div>
+                <div class="text-xs text-[#8a8a93] mt-0.5">${rec.contact}${rec.email ? ` · ${rec.email}` : ""}</div>
               </div>
-              <div class="text-right text-xs">
-                <div class="text-zinc-200 font-bold">${rec.startDate} ~ ${rec.endDate}</div>
-                <div class="text-zinc-500">共 ${rec.days || 1} 天</div>
+              <div class="text-right text-xs shrink-0">
+                <div class="text-[#ededeb] font-mono">${rec.startDate} – ${rec.endDate}</div>
+                <div class="text-[#71717a] mt-0.5">共 ${rec.days || 1} 天</div>
               </div>
             </div>
 
-            <div class="bg-[#1e1e24] rounded-2xl p-3.5 space-y-1.5 text-xs">
+            <div class="bg-[#0d0d0f] border border-[#1e1e23] rounded-md p-3 space-y-1 text-xs">
               ${rec.items.map(it => `
                 <div>
-                  <span class="font-bold text-zinc-100">• ${it.name} × ${it.qty}</span>
-                  ${it.accessories && it.accessories.length ? `<span class="text-zinc-400 ml-1">(${it.accessories.join("、")})</span>` : ""}
+                  <span class="text-[#ededeb] font-medium">• ${it.name} × ${it.qty}</span>
+                  ${it.accessories && it.accessories.length ? `<span class="text-[#7c7c85] ml-1">(${it.accessories.join("、")})</span>` : ""}
                 </div>
               `).join("")}
             </div>
@@ -1541,11 +1786,11 @@
             ${
               isBorrowed
                 ? `<div class="flex justify-end">
-                    <button onclick="openReturnModal('${rec.id}')" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition">
+                    <button onclick="openReturnModal('${rec.id}')" class="px-3.5 py-1.5 rounded-md bg-[#ededeb] hover:bg-white text-[#0b0b0c] font-semibold text-xs transition">
                       點交歸還
                     </button>
                   </div>`
-                : `<div class="text-[11px] text-zinc-500 text-right">已於 ${rec.returnedAt || ""} 點交歸還</div>`
+                : `<div class="text-[11px] font-mono text-[#686870] text-right">已於 ${rec.returnedAt || ""} 歸還</div>`
             }
           </div>
         `;
@@ -1619,19 +1864,19 @@
 
       const body = document.getElementById("return-modal-body");
       body.innerHTML = `
-        <p class="text-xs text-zinc-400">請逐一勾選確認以下借出器材與隨附配件皆已齊全無損：</p>
+        <p class="text-xs text-[#8a8a93]">請勾選確認以下借出器材與隨附配件皆已齊全無損：</p>
         <div class="space-y-2 max-h-60 overflow-y-auto">
-          ${rec.items.map((it, idx) => `
-            <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#1e1e24] border border-zinc-800 cursor-pointer">
-              <input type="checkbox" checked class="mt-0.5 w-4 h-4 accent-emerald-500" />
+          ${rec.items.map(it => `
+            <label class="flex items-start gap-2.5 p-3 rounded-md bg-[#0d0d0f] border border-[#222227] cursor-pointer">
+              <input type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#ededeb]" />
               <div>
-                <div class="font-bold text-zinc-100 text-xs">${it.name} × ${it.qty}</div>
-                <div class="text-[11px] text-zinc-400">${(it.accessories || []).join("、") || "無額外配件"}</div>
+                <div class="font-medium text-[#f2f2f0] text-xs">${it.name} × ${it.qty}</div>
+                <div class="text-[11px] text-[#8a8a93] mt-0.5">${(it.accessories || []).join("、") || "無額外配件"}</div>
               </div>
             </label>
           `).join("")}
         </div>
-        ${rec.email ? `<p class="text-[11px] text-emerald-400">確認後將自動寄送點交歸還通知至 ${rec.email}</p>` : ""}
+        ${rec.email ? `<p class="text-[11px] text-[#4ade80]">確認後將自動寄送歸還通知至 ${rec.email}</p>` : ""}
       `;
       document.getElementById("return-modal").classList.remove("hidden");
     }
@@ -1692,18 +1937,18 @@
       const container = document.getElementById("manage-equipment-list");
       if (!container) return;
       container.innerHTML = equipmentList.map(eq => `
-        <div class="bg-[#16161a] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between gap-2.5">
+        <div class="bg-[#121214] border border-[#222227] rounded-lg p-4 flex flex-col justify-between gap-3">
           <div>
-            <div class="flex items-center justify-between text-xs mb-1">
-              <span class="text-zinc-300 font-semibold">${eq.category}</span>
-              <span class="text-zinc-500">總數：${eq.totalQty}</span>
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="text-[#8a8a93]">${eq.category}</span>
+              <span class="font-mono text-[#9a9aa2]">總數 ${eq.totalQty}</span>
             </div>
-            <div class="font-bold text-zinc-100 text-sm">${eq.name}</div>
-            <div class="text-[11px] text-zinc-400 mt-1">${(eq.accessories || []).join("、") || "無預設配件"}</div>
+            <div class="font-semibold text-[#f2f2f0] text-sm">${eq.name}</div>
+            <div class="text-[11px] text-[#7c7c85] mt-1">${(eq.accessories || []).join("、") || "無預設配件"}</div>
           </div>
-          <div class="flex gap-2 pt-2 border-t border-zinc-800">
-            <button onclick="openEditEquipmentModal('${eq.id}')" class="flex-1 py-1.5 rounded-full bg-[#1e1e24] hover:bg-zinc-800 text-xs font-semibold text-zinc-200 border border-zinc-700/80">編輯</button>
-            <button onclick="deleteEquipment('${eq.id}')" class="px-3.5 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-400">刪除</button>
+          <div class="flex gap-2 pt-2.5 border-t border-[#1e1e23]">
+            <button onclick="openEditEquipmentModal('${eq.id}')" class="flex-1 py-1.5 rounded-md bg-[#1a1a1f] hover:bg-[#24242a] text-xs font-medium text-[#ededeb] border border-[#28282f] transition">編輯</button>
+            <button onclick="deleteEquipment('${eq.id}')" class="px-3 py-1.5 rounded-md bg-[#1a1a1f] hover:bg-[#26181a] text-xs font-medium text-[#f87171] border border-[#2c2023] transition">刪除</button>
           </div>
         </div>
       `).join("");
@@ -1793,12 +2038,13 @@
         const view = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tab-${t}`);
         const hiddenCls = (!isAdmin && (t === "borrowed" || t === "manage")) ? " hidden" : "";
+        const badgeCls = t === "borrowed" ? " inline-flex items-center gap-1.5" : "";
         if (t === tab) {
           view.classList.remove("hidden");
-          btn.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition bg-zinc-800 text-white shadow-sm" + hiddenCls;
+          btn.className = "px-3.5 py-1.5 rounded-md text-xs font-semibold transition bg-[#1f1f24] text-[#f2f2f0]" + badgeCls + hiddenCls;
         } else {
           view.classList.add("hidden");
-          btn.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition text-zinc-400 hover:text-zinc-100" + hiddenCls;
+          btn.className = "px-3.5 py-1.5 rounded-md text-xs font-medium transition text-[#8e8e96] hover:text-[#ededeb]" + badgeCls + hiddenCls;
         }
       });
 
