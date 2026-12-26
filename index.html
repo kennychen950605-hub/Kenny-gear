@@ -394,8 +394,9 @@
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>新增器材</span>
             </button>
-            <button onclick="resetToDefaultEquipment()" class="px-3.5 py-2 rounded-md bg-[#1a1a1e] hover:bg-[#222227] text-[#d4d4d8] font-medium text-xs border border-[#2a2a30] transition">
-              還原預設清單
+            <button id="sync-cloud-btn" onclick="syncFromCloudManual()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#1a1a1e] hover:bg-[#222227] text-[#d4d4d8] font-medium text-xs border border-[#2a2a30] transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>從雲端重新同步</span>
             </button>
             <button onclick="setAdminState(false)" class="px-3.5 py-2 rounded-md bg-[#1a1a1e] hover:bg-[#26181a] text-[#f87171] font-medium text-xs border border-[#322024] transition">
               鎖定管理模式
@@ -939,7 +940,7 @@
     }
 
     async function loadFromCloud() {
-      if (!SYNC_API_URL) return;
+      if (!SYNC_API_URL) return false;
       try {
         const res = await fetch(SYNC_API_URL + "?t=" + Date.now());
         const data = await res.json();
@@ -958,8 +959,10 @@
 
         clampCartToAvailable();
         renderAll();
+        return true;
       } catch (err) {
         console.warn("雲端同步讀取失敗，暫時使用本機資料：", err);
+        return false;
       }
     }
 
@@ -2021,12 +2024,23 @@
       renderAll();
     }
 
-    function resetToDefaultEquipment() {
-      if (!confirm("確定要還原為內建最新預設器材清單（含 DJI Action 5 Pro、動力線、攝影怪手等全部器材）嗎？")) return;
-      equipmentList = JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT));
-      cart = [];
-      saveEquipment();
-      renderAll();
+    async function syncFromCloudManual() {
+      const btn = document.getElementById("sync-cloud-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>同步中...</span>`;
+      }
+      const ok = await loadFromCloud();
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>從雲端重新同步</span>`;
+        lucide.createIcons();
+      }
+      if (ok) {
+        alert("已從雲端同步最新器材清單與借用紀錄！");
+      } else {
+        alert("雲端同步失敗，請稍後再試或檢查網路連線。");
+      }
     }
 
     // ==================== NAVIGATION & MODALS ====================
